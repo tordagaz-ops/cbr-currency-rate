@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-cbr-currency-rate"
+version = "0.1.0"
+description = "MCP server for official Bank of Russia exchange rates: look up a rate, convert amounts, read the daily table, and pull a rate history. No API key."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "MCP Tools" }]
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "exchange-rates",
+    "currency",
+    "forex",
+    "cbr",
+    "bank-of-russia",
+    "rub",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial",
+]
+dependencies = [
+    "mcp>=1.9,<2",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.urls]
+Homepage = "https://github.com/tordagaz-ops/cbr-currency-rate"
+Repository = "https://github.com/tordagaz-ops/cbr-currency-rate"
+Issues = "https://github.com/tordagaz-ops/cbr-currency-rate/issues"
+
+[project.scripts]
+cbr-currency-rate = "mcp_cbr_rate.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_cbr_rate"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src",
+    "README.md",
+    "README.ru.md",
+    "README.es.md",
+    "LICENSE",
+    "smithery.yaml",
+    "Dockerfile",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "live: exercises the real Bank of Russia feeds (deselect with -m 'not live')",
+    "e2e: spawns the server over stdio and speaks JSON-RPC to it",
+]
