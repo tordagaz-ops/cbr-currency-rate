@@ -335,7 +335,10 @@ def build_server(locale: Locale | None = None, client: CbrClient | None = None) 
             "to": _compact_rate(target, locale),
         }
         payload.update(_feed_envelope(feed, locale))
-        if source.currency == target.currency and "message" not in payload:
+        if source.currency == target.currency:
+            # The identity conversion is the answer here; the date adjustment is
+            # still visible in ``date``/``requested_date``/``date_adjusted`` and
+            # must not evict the sentence that explains the rate of 1.
             payload["message"] = t("msg.same_currency", currency=source.currency)
         return payload
 

@@ -929,6 +929,27 @@ def test_convert_currency_notes_identical_currencies():
     assert "USD" in data["message"]
 
 
+def test_convert_currency_keeps_the_identity_note_on_a_stale_day():
+    # Regression: when the feed fell back to an earlier publication, the "stale
+    # rates" note used to overwrite the sentence that explains the rate of 1.
+    old = standard_client(daily=daily_xml(published="01.01.2020", rows=STANDARD_ROWS))
+
+    async def run() -> dict:
+        async with session("en", old) as mcp:
+            return result_data(
+                await mcp.call_tool(
+                    "convert_currency",
+                    {"amount": 10, "from_currency": "USD", "to_currency": "USD"},
+                )
+            )
+
+    data = asyncio.run(run())
+    assert data["result"] == pytest.approx(10.0)
+    assert data["date_adjusted"] is True
+    assert "USD" in data["message"]
+    assert "2020" not in data["message"]
+
+
 def test_convert_currency_rejects_a_nonsense_amount():
     # The schema types ``amount`` as a number, so a non-numeric string is either
     # rejected by validation or answered with an ``invalid_amount`` payload.
