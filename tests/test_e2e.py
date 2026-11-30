@@ -13,7 +13,7 @@ import pytest
 
 from .mcp_stdio import StdioServer
 
-pytestmark = pytest.mark.e2e
+pytestmark = [pytest.mark.e2e, pytest.mark.live]
 
 TOOL_NAMES = {
     "get_currency_rate",
