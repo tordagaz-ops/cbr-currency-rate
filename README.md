@@ -3,6 +3,7 @@
 [![MCP](https://img.shields.io/badge/MCP-compatible-1f6feb)](https://modelcontextprotocol.io)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776ab)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![ci](https://github.com/tordagaz-ops/cbr-currency-rate/actions/workflows/ci.yml/badge.svg)](https://github.com/tordagaz-ops/cbr-currency-rate/actions/workflows/ci.yml)
 
 Ask your AI assistant "what is the official dollar rate today, and what was it a
 month ago?" and get the numbers the Central Bank actually published — not a

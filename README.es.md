@@ -3,6 +3,7 @@
 [![MCP](https://img.shields.io/badge/MCP-compatible-1f6feb)](https://modelcontextprotocol.io)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776ab)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![ci](https://github.com/tordagaz-ops/cbr-currency-rate/actions/workflows/ci.yml/badge.svg)](https://github.com/tordagaz-ops/cbr-currency-rate/actions/workflows/ci.yml)
 
 Pregúntale a tu asistente de IA «¿cuál es el cambio oficial del dólar hoy y cuál
 era hace un mes?» y obtén las cifras que publicó realmente el Banco Central, no
