@@ -231,10 +231,11 @@ pip install .
 }
 ```
 
-### Smithery
+### Where it is published
 
-The repository ships a `smithery.yaml`, so Smithery can build and host it
-directly — pick the language in the configuration form.
+- [Glama](https://glama.ai/mcp/servers/tordagaz-ops/cbr-currency-rate) — indexed, with a generated page.
+- Smithery and MCPize — not published yet. The `npx @smithery/cli` line will appear here
+  as soon as they are; until then use the commands below.
 
 ### HTTP transport
 
